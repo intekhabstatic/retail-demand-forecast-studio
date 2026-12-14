@@ -17,6 +17,10 @@ python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 
 Open <http://127.0.0.1:8000> for the frontend. FastAPI's interactive API documentation is at <http://127.0.0.1:8000/api/docs>.
 
+## Deploy on Render
+
+The repository includes a `render.yaml` Blueprint for a free Python web service. In Render, choose **New + → Blueprint**, connect `intekhabstatic/retail-demand-forecast-studio`, and apply the Blueprint. Render installs `requirements.txt`, starts FastAPI on its assigned port, and checks `/api/health`. The frontend and API are served by the same service. Uploaded CSV data and forecasts live in memory and reset when the service restarts.
+
 ## Project layout
 
 - `notebooks/Github1(5)_updated.ipynb` — the core source notebook, included unchanged.
