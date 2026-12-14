@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Meridian · Retail demand studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Meridian home">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">meridian<span>.</span><small>RETAIL INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span></button>
+        <button class="nav-link" data-view="explore"><span class="nav-icon">⌕</span><span>Sales explorer</span></button>
+        <button class="nav-link" data-view="forecast"><span class="nav-icon">⌁</span><span>Demand forecast</span><span class="nav-new">ML</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="data-card">
+          <span class="data-icon">▤</span>
+          <div><b>Sales data</b><small id="sidebar-dataset">Sample data</small></div>
+          <span class="status-dot"></span>
+        </div>
+        <button class="upload-link" id="side-upload"><span>＋</span> Add a dataset</button>
+        <div class="profile"><div class="avatar">M</div><div><b>Meridian workspace</b><small>Retail demand studio</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="crumb-current">Overview</strong></div>
+        <div class="top-actions"><span class="api-status"><i></i> API connected</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button><button class="icon-button" id="refresh-btn" aria-label="Refresh data" title="Refresh">↻</button><div class="top-avatar">M</div></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-view active" id="page-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> RETAIL PERFORMANCE</div><h1>Good morning. <em>Here’s your business at a glance.</em></h1><p id="overview-subtitle">An overview of sales activity across your retail network.</p></div>
+            <div class="heading-actions"><span class="date-badge"><span>◷</span><span id="date-range">—</span></span><button class="button button-dark" id="overview-upload"><span>＋</span> Upload sales data</button></div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total units sold</span><span class="metric-glyph mint">▥</span></div><div class="metric-value" id="metric-units">—</div><div class="metric-foot"><span class="foot-dot green"></span><span>Across all recorded sales</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Average daily demand</span><span class="metric-glyph blue">⌁</span></div><div class="metric-value" id="metric-daily">—</div><div class="metric-foot"><span class="foot-dot blue-dot"></span><span>Units per day, all stores</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Store · product pairs</span><span class="metric-glyph violet">⊞</span></div><div class="metric-value" id="metric-pairs">—</div><div class="metric-foot"><span class="foot-dot violet-dot"></span><span>Active combinations</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Promotion lift</span><span class="metric-glyph amber">↗</span></div><div class="metric-value" id="metric-lift">—</div><div class="metric-foot"><span class="foot-dot amber-dot"></span><span>Average units vs regular days</span></div></article>
+          </div>
+
+          <div class="chart-grid overview-charts">
+            <article class="panel trend-panel"><div class="panel-head"><div><h2>Demand over time</h2><p>Daily units sold across the network</p></div><div class="chart-legend"><i></i> Units sold</div></div><div id="trend-chart" class="chart-area"></div><div class="chart-foot"><span>Historical daily demand</span><span id="trend-range-label">—</span></div></article>
+            <article class="panel product-panel"><div class="panel-head"><div><h2>Top products</h2><p>By total units sold</p></div><span class="panel-kebab">···</span></div><div id="products-chart" class="horizontal-bars"></div></article>
+          </div>
+          <div class="chart-grid lower-charts">
+            <article class="panel"><div class="panel-head"><div><h2>Demand by weekday</h2><p>Average daily units</p></div><span class="panel-kebab">···</span></div><div id="weekday-chart" class="weekday-bars"></div></article>
+            <article class="panel store-panel"><div class="panel-head"><div><h2>Store performance</h2><p>Sales contribution across locations</p></div><button class="text-button" data-go="explore">Explore sales <span>↗</span></button></div><div id="stores-chart" class="store-list"></div></article>
+          </div>
+          <div class="bottom-note"><span class="note-mark">✳</span><span><b>Make the next move with confidence.</b> Build a demand forecast using your sales history.</span><button class="text-button" data-go="forecast">Go to forecasting <span>→</span></button></div>
+        </section>
+
+        <section class="page-view" id="page-explore">
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SALES HISTORY</div><h1>Explore your <em>sales.</em></h1><p>Filter your daily history by store, product, and date.</p></div><div class="heading-actions"><button class="button button-outline" id="download-data">↓ Export view</button></div></div>
+          <div class="filter-panel panel">
+            <label><span>Store</span><select id="filter-store"><option value="">All stores</option></select></label>
+            <label><span>Product</span><select id="filter-product"><option value="">All products</option></select></label>
+            <label><span>From</span><input id="filter-start" type="date"></label>
+            <label><span>To</span><input id="filter-end" type="date"></label>
+            <button class="button button-dark filter-apply" id="apply-filters">Apply filters</button>
+          </div>
+          <div class="explore-summary"><div class="explore-stat"><small>Filtered units</small><b id="filtered-units">—</b></div><div class="explore-stat"><small>Daily average</small><b id="filtered-average">—</b></div><div class="explore-stat"><small>Rows shown</small><b id="filtered-count">—</b></div></div>
+          <article class="panel explore-trend"><div class="panel-head"><div><h2>Sales trend</h2><p>Daily units matching the selected filters</p></div></div><div id="explore-chart" class="chart-area"></div></article>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Sales records</h2><p id="records-caption">Latest records first</p></div><span class="table-count" id="table-count"></span></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Store</th><th>Product</th><th>Unit price</th><th>Promotion</th><th>Holiday</th><th class="num">Units sold</th></tr></thead><tbody id="records-body"></tbody></table></div><div class="table-footer"><span>Showing up to 300 records</span><button class="text-button" id="load-more">Refresh table <span>↻</span></button></div></article>
+        </section>
+
+        <section class="page-view" id="page-forecast">
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PLAN AHEAD</div><h1>Know what’s <em>coming next.</em></h1><p>Train a model on your sales history and turn demand signals into a practical plan.</p></div><div class="forecast-chip"><span>✳</span> Recursive time-series forecast</div></div>
+          <div class="forecast-layout">
+            <article class="panel forecast-config"><div class="config-title"><div class="config-icon">⌁</div><div><h2>Plan your forecast</h2><p>Choose a few assumptions to get started.</p></div></div>
+              <div class="form-step"><span>1</span><div><label class="field-label" for="horizon-select">How far ahead do you need to plan?</label><select id="horizon-select" class="field-control"><option value="7">The next 7 days</option><option value="14">The next 14 days</option><option value="30" selected>The next 30 days</option></select></div></div>
+              <div class="form-step"><span>2</span><div><label class="field-label" for="model-select">How should we pick a model?</label><select id="model-select" class="field-control"><option value="auto">Choose for me (recommended)</option><option value="gradient_boosting">Gradient boosting</option><option value="random_forest">Random forest</option><option value="extra_trees">Extra trees</option><option value="linear_regression">Linear regression</option><option value="tuned_gradient_boosting">Tune gradient boosting</option></select><div class="field-hint" id="model-hint">We compare four models on past sales they have not seen, then choose the one with the smallest average error.</div></div></div>
+              <div class="form-step"><span>3</span><div><label class="field-label" for="promotion-select">Will promotions be active?</label><select id="promotion-select" class="field-control"><option value="0">No promotions planned</option><option value="1">Promotions planned</option></select><div class="field-hint">This assumption applies to every forecast day.</div></div></div>
+              <div class="holiday-section"><label class="field-label" for="holiday-date">Add known holidays <span class="optional">OPTIONAL</span></label><div class="holiday-input-row"><input id="holiday-date" class="field-control" type="date"><button class="button button-outline" id="add-holiday" type="button">＋ Add date</button></div><div class="field-hint" id="holiday-hint">Add holidays that fall within your forecast period.</div><div class="holiday-chips" id="holiday-chips"></div></div>
+              <button class="button button-dark forecast-submit" id="run-forecast"><span>✳</span> Create my forecast</button><p class="privacy-note">▣ &nbsp;Your data stays in this app session.</p>
+            </article>
+            <div class="forecast-results" id="forecast-results">
+              <article class="panel forecast-empty"><div class="empty-illustration"><div class="empty-chart"><i></i><i></i><i></i><i></i><i></i><span>⌁</span></div><div class="spark spark-a">✳</div><div class="spark spark-b">·</div></div><h2>Your next move starts here.</h2><p>Your forecast will estimate the units customers may buy at each store, for every product, over your chosen dates.</p><div class="empty-tags"><span>Expected units</span><span>Model accuracy</span><span>Store &amp; product detail</span></div></article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>MERIDIAN RETAIL DEMAND STUDIO</span><span>Forecasts are estimates based on the history and assumptions you provide.</span></footer>
+    </main>
+  </div>
+
+  <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="loading-overlay" id="loading-overlay"><div class="loader-card"><div class="loader-orbit"><i></i><i></i><i></i></div><b id="loading-title">Training your model</b><span id="loading-copy">Building a view of your sales history…</span></div></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
